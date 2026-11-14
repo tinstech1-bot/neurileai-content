@@ -1,0 +1,282 @@
+{
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0.8,
+      "end": 10
+    },
+    {
+      "id": "pain",
+      "start": 10.8,
+      "end": 37.05
+    },
+    {
+      "id": "turn",
+      "start": 37.85,
+      "end": 52.15
+    },
+    {
+      "id": "industries",
+      "start": 52.95,
+      "end": 68.4
+    },
+    {
+      "id": "whatsapp",
+      "start": 69.2,
+      "end": 95.05
+    },
+    {
+      "id": "booking",
+      "start": 95.85,
+      "end": 111.6
+    },
+    {
+      "id": "calling",
+      "start": 112.4,
+      "end": 150.4
+    },
+    {
+      "id": "alerts",
+      "start": 151.2,
+      "end": 166.4
+    },
+    {
+      "id": "dashboard",
+      "start": 167.2,
+      "end": 192.65
+    },
+    {
+      "id": "marketing",
+      "start": 193.45,
+      "end": 207.85
+    },
+    {
+      "id": "trust",
+      "start": 208.65,
+      "end": 217.9
+    },
+    {
+      "id": "setup",
+      "start": 218.7,
+      "end": 237.6
+    },
+    {
+      "id": "cta",
+      "start": 238.4,
+      "end": 254.65
+    }
+  ],
+  "beats": {
+    "h1": {
+      "start": 0.8,
+      "end": 3,
+      "voice": "narrator",
+      "text": "It's eleven forty-seven at night."
+    },
+    "h2": {
+      "start": 4.65,
+      "end": 9,
+      "voice": "narrator",
+      "text": "Somewhere, a customer is ready to buy from you. Right now."
+    },
+    "p1": {
+      "start": 10.8,
+      "end": 14.1,
+      "voice": "narrator",
+      "text": "But your team is asleep. The message waits."
+    },
+    "p2": {
+      "start": 15.35,
+      "end": 19.95,
+      "voice": "narrator",
+      "text": "By the time you reply in the morning, they've already booked with someone who answered first."
+    },
+    "p3": {
+      "start": 22.1,
+      "end": 30.25,
+      "voice": "narrator",
+      "text": "Then there's the Instagram message nobody saw. The form nobody called. And thousands of old enquiries, sitting in an Excel sheet."
+    },
+    "p4": {
+      "start": 30.6,
+      "end": 35.65,
+      "voice": "narrator",
+      "text": "You paid for every one of those leads. Someone else is getting the sales."
+    },
+    "t1": {
+      "start": 37.85,
+      "end": 41.5,
+      "voice": "narrator",
+      "text": "Now imagine the same night, with Neurile A-I."
+    },
+    "t2": {
+      "start": 42.45,
+      "end": 52.15,
+      "voice": "narrator",
+      "text": "It's your AI sales team. It answers every enquiry, calls your old leads, books appointments, and tells your team who is ready to buy. Day and night."
+    },
+    "n1": {
+      "start": 52.95,
+      "end": 64.5,
+      "voice": "narrator",
+      "text": "It works for any business where customers enquire before they buy. Dealers, real estate, clinics, coaching, insurance, travel, interiors, gyms and salons."
+    },
+    "n2": {
+      "start": 64.85,
+      "end": 68.4,
+      "voice": "narrator",
+      "text": "Set up with your own products, prices and offers."
+    },
+    "w1": {
+      "start": 69.2,
+      "end": 76.15,
+      "voice": "narrator",
+      "text": "On WhatsApp, every message gets a correct reply in seconds. Even at night, on Sundays and holidays."
+    },
+    "w2": {
+      "start": 76.5,
+      "end": 81.15,
+      "voice": "narrator",
+      "text": "It talks the way your customers talk, and it understands voice notes."
+    },
+    "w3": {
+      "start": 81.5,
+      "end": 88.95,
+      "voice": "narrator",
+      "text": "It answers only from your real information. It sends brochures, price lists and photos, and works out monthly payments."
+    },
+    "w4": {
+      "start": 89.3,
+      "end": 95.05,
+      "voice": "narrator",
+      "text": "If it doesn't know an answer, it never guesses. It asks your team once, and remembers it forever."
+    },
+    "k1": {
+      "start": 95.85,
+      "end": 103.45,
+      "voice": "narrator",
+      "text": "When a customer is ready, it books the appointment itself, only in your open slots, with a reminder before every visit."
+    },
+    "k2": {
+      "start": 103.8,
+      "end": 111.6,
+      "voice": "narrator",
+      "text": "It remembers each customer's budget and plans, follows up when they go quiet, and scores every lead, so you know who is hot today."
+    },
+    "c1": {
+      "start": 112.4,
+      "end": 122.05,
+      "voice": "narrator",
+      "text": "Your old leads? Upload them from Excel, and the AI caller phones every one, with a natural voice. And it always says it's an AI."
+    },
+    "c2": {
+      "start": 122.4,
+      "end": 130.7,
+      "voice": "agent",
+      "text": "Hi Ryan, this is Priya, the AI assistant at Skyline Residences. You asked about our apartments a little while ago. Are you still looking?"
+    },
+    "c3": {
+      "start": 131.05,
+      "end": 134.6,
+      "voice": "customer",
+      "text": "Yes, I just put it on hold because of the budget."
+    },
+    "c4": {
+      "start": 134.95,
+      "end": 141.25,
+      "voice": "agent",
+      "text": "No problem at all. We have a two-bedroom that fits a smaller budget. Shall I book you a visit on Saturday?"
+    },
+    "c5": {
+      "start": 142,
+      "end": 150.4,
+      "voice": "narrator",
+      "text": "It finds out who still wants to buy, books the visit, or calls back when they ask. Not interested? They're never called again."
+    },
+    "a1": {
+      "start": 151.2,
+      "end": 159.1,
+      "voice": "narrator",
+      "text": "When a customer is serious, the right salesperson gets them on WhatsApp, with a short summary. And leads are shared fairly, in turn."
+    },
+    "a2": {
+      "start": 159.45,
+      "end": 166.4,
+      "voice": "narrator",
+      "text": "If a customer asks for a person, you're alerted instantly, and your team can step in anytime."
+    },
+    "d1": {
+      "start": 167.2,
+      "end": 172.75,
+      "voice": "narrator",
+      "text": "Everything comes together in one simple dashboard, on your laptop or your phone."
+    },
+    "d2": {
+      "start": 173.1,
+      "end": 180.35,
+      "voice": "narrator",
+      "text": "See today's enquiries, hot leads and appointments at a glance, and every chat and call in one timeline."
+    },
+    "d3": {
+      "start": 180.7,
+      "end": 185.2,
+      "voice": "narrator",
+      "text": "Move customers through your pipeline, and give each salesperson their own login."
+    },
+    "d4": {
+      "start": 185.55,
+      "end": 192.65,
+      "voice": "narrator",
+      "text": "Send offers in one click, get weekly reports, and teach the AI new answers whenever you like."
+    },
+    "m1": {
+      "start": 193.45,
+      "end": 200.1,
+      "voice": "narrator",
+      "text": "Connect your Instagram and Facebook ads, and see what each campaign really earns. Cost per appointment, and cost per sale."
+    },
+    "m2": {
+      "start": 200.45,
+      "end": 207.85,
+      "voice": "narrator",
+      "text": "Lead-form leads get a WhatsApp message instantly. And an AI advisor tells you every week what to scale, and what to stop."
+    },
+    "r1": {
+      "start": 208.65,
+      "end": 217.9,
+      "voice": "narrator",
+      "text": "You stay in control. Pause the AI anytime. It's honest that it's an AI, it respects every opt-out, and your data stays yours."
+    },
+    "s1": {
+      "start": 218.7,
+      "end": 229.55,
+      "voice": "narrator",
+      "text": "Getting started is simple. We connect your WhatsApp, teach the AI your business, and test it with you. You're live within a few days. No code. No new staff."
+    },
+    "s2": {
+      "start": 229.9,
+      "end": 237.6,
+      "voice": "narrator",
+      "text": "And we keep building: Instagram replies, an AI receptionist, review requests, payment reminders, and more."
+    },
+    "e1": {
+      "start": 238.4,
+      "end": 243.15,
+      "voice": "narrator",
+      "text": "Already running inside a premium motorcycle dealership, and ready for yours."
+    },
+    "e2": {
+      "start": 243.5,
+      "end": 248.15,
+      "voice": "narrator",
+      "text": "Every enquiry answered. Every lead followed up. Even at eleven forty-seven."
+    },
+    "e3": {
+      "start": 249.4,
+      "end": 254.65,
+      "voice": "narrator",
+      "text": "Neurile A-I. Book your demo at neurile A-I dot com."
+    }
+  },
+  "duration": 258.15
+}

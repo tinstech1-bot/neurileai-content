@@ -1,0 +1,10 @@
+node_modules/
+out/
+build/
+dist/
+.env*
+# Film-only audio (large; the autopilot doesn't need it)
+public/music.wav
+public/voice.wav
+public/reel-music.wav
+public/reel-voice.wav

@@ -1,0 +1,88 @@
+# Instagram autopilot: render queued posts and publish the files to GitHub Pages (branch "media").
+# Reads the public queue from the NeurileAI server; needs no secrets (pushes with GitHub's built-in token).
+name: Render Instagram posts
+
+on:
+  schedule:
+    - cron: "17 */2 * * *"   # every 2 hours
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render
+  cancel-in-progress: false
+
+env:
+  QUEUE_URL: https://neurileai-agent.onrender.com/api/ig/queue
+  PAGES_URL: https://tinstech1-bot.github.io/neurileai-content
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Find posts that still need files
+        id: todo
+        run: |
+          curl -fsS "$QUEUE_URL" -o queue.json || echo '{"posts":[]}' > queue.json
+          node -e '
+            const q = require("./queue.json").posts || [];
+            const need = [];
+            (async () => {
+              for (const p of q) {
+                const file = p.kind === "carousel" ? `${p.id}-1.png` : `${p.id}.mp4`;
+                const r = await fetch(`${process.env.PAGES_URL}/${file}`, { method: "HEAD" }).catch(() => null);
+                if (!r || !r.ok) need.push(p);
+              }
+              require("fs").writeFileSync("todo.json", JSON.stringify(need));
+              console.log(`${q.length} queued, ${need.length} to render`);
+              require("fs").appendFileSync(process.env.GITHUB_OUTPUT, `count=${need.length}\n`);
+            })();
+          '
+
+      - uses: actions/setup-node@v4
+        if: steps.todo.outputs.count != '0'
+        with: { node-version: 20, cache: npm }
+
+      - name: Install
+        if: steps.todo.outputs.count != '0'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-color-emoji > /dev/null
+          npm ci
+          npx remotion browser ensure
+
+      - name: Render
+        if: steps.todo.outputs.count != '0'
+        run: node render-post.js todo.json dist
+
+      - name: Publish to the media branch (GitHub Pages)
+        if: steps.todo.outputs.count != '0'
+        run: |
+          git config user.name "neurileai-autopilot"
+          git config user.email "autopilot@users.noreply.github.com"
+          git fetch origin media --depth=1 || true
+          mkdir pub
+          if git rev-parse --verify origin/media >/dev/null 2>&1; then git --work-tree=pub checkout origin/media -- . ; fi
+          cp dist/* pub/
+          # Keep files of posts still in the queue or added in the last 45 days (manifest.json records when each was added).
+          # The branch is replaced each time, so old videos don't pile up in the repository history.
+          node -e '
+            const fs = require("fs"), M = "pub/manifest.json";
+            const man = fs.existsSync(M) ? JSON.parse(fs.readFileSync(M, "utf8")) : {};
+            const keep = new Set((require("./queue.json").posts || []).map((p) => p.id));
+            const idOf = (f) => f.replace(/(-cover)?\.(mp4|jpg)$/, "").replace(/-\d+\.png$/, "");
+            for (const f of fs.readdirSync("dist")) man[idOf(f)] = man[idOf(f)] || Date.now();
+            for (const f of fs.readdirSync("pub")) {
+              if (f === ".nojekyll" || f === "manifest.json") continue;
+              const id = idOf(f);
+              if (!keep.has(id) && Date.now() - (man[id] || 0) > 45 * 864e5) { fs.unlinkSync("pub/" + f); delete man[id]; }
+            }
+            fs.writeFileSync(M, JSON.stringify(man));
+          '
+          touch pub/.nojekyll
+          cd pub && git init -q -b media && git add -A && git commit -qm "media $(date -u +%F-%H%M)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" media

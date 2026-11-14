@@ -1,0 +1,42 @@
+{
+  "product": "NeurileAI Reel",
+  "out": { "voice": "reel-voice.wav", "timeline": "reel-timeline.json" },
+  "gaps": { "beat": 0.3, "dialogue": 0.3, "scene": 0.45, "start": 0.3, "end": 2.6 },
+  "voices": {
+    "narrator": { "voice": "cedar", "instructions": "Confident, premium narrator for a short Instagram Reel aimed at business owners. Brisk, punchy pace with energy, but never shouty or salesy. Clear, neutral international English. A little hushed and tense in the first two lines, then lifting with energy from 'Now imagine'. Pronounce NeurileAI as 'Neurile A-I'." }
+  },
+  "scenes": [
+    { "id": "hook", "beats": [
+      { "id": "r1", "text": "It's eleven forty-seven at night." },
+      { "id": "r2", "text": "A customer is ready to buy. And your team is asleep." }
+    ]},
+    { "id": "pain", "beats": [
+      { "id": "r3", "text": "By morning, they've already booked with someone else.", "pauseAfter": 0.8 }
+    ]},
+    { "id": "turn", "beats": [
+      { "id": "r4", "text": "Now imagine the same night, with Neurile A-I." }
+    ]},
+    { "id": "whatsapp", "beats": [
+      { "id": "r5", "text": "It replies on WhatsApp in seconds, day and night, with your real prices and brochures." }
+    ]},
+    { "id": "booking", "beats": [
+      { "id": "r6", "text": "It books the visit, and sends a reminder." }
+    ]},
+    { "id": "calling", "beats": [
+      { "id": "r7", "text": "It calls your old leads, and finds who still wants to buy." }
+    ]},
+    { "id": "alerts", "beats": [
+      { "id": "r8", "text": "Hot leads go straight to your sales team." }
+    ]},
+    { "id": "dashboard", "beats": [
+      { "id": "r9", "text": "And you see everything in one simple dashboard." }
+    ]},
+    { "id": "setup", "beats": [
+      { "id": "r10", "text": "Live within a few days. No code. No new staff." }
+    ]},
+    { "id": "cta", "beats": [
+      { "id": "r11", "text": "Neurile A-I. Never lose a lead again." },
+      { "id": "r12", "text": "Book your demo at neurile A-I dot com." }
+    ]}
+  ]
+}

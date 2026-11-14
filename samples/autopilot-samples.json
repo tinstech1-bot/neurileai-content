@@ -1,0 +1,30 @@
+[
+  { "id": "s-chat", "kind": "reel", "template": "chatStory", "data": {
+    "scene": "wedding", "hook": "You're dancing at your cousin's **wedding** 💃", "sub": "A customer wants a price. Right now.",
+    "replyLine": "**Neuri** doesn't dance. Neuri replies.",
+    "chat": [{ "from": "c", "text": "Hi! What would it cost for my clinic?" }, { "from": "a", "text": "Hi! Happy to help 😊 How many patient enquiries do you get a week?" }, { "from": "c", "text": "Around 80" }, { "from": "a", "text": "Got it. Shall I book a quick call tomorrow so the team can share your price?" }, { "from": "c", "text": "Yes" }, { "booked": "Call booked", "when": "Tomorrow" }],
+    "end": "Enjoy the wedding. **Neuri's on it.**" } },
+  { "id": "s-versus", "kind": "reel", "template": "versus", "data": {
+    "hook": "Same enquiry. Two businesses.\n**Festival holidays.** 🪔", "aScene": "festival", "aSticker": "Replies after\nthe holidays",
+    "aChat": [{ "from": "c", "text": "Hi, can I book for next week?" }, { "from": "a", "text": "Hi, sorry for late reply" }, { "from": "c", "text": "No worries, booked elsewhere 🙏" }],
+    "bChat": [{ "from": "c", "text": "Hi, can I book for next week?" }, { "from": "a", "text": "Hi! Yes 😊 Monday or Tuesday?" }, { "from": "c", "text": "Tuesday" }, { "booked": "Booked", "when": "Tuesday" }],
+    "question": "Who got the **customer?**", "answer": "The one that didn't take **holidays.**" } },
+  { "id": "s-leak", "kind": "reel", "template": "leak", "data": {
+    "hook": "Your Instagram ad got **50 DMs.**", "sub": "Here's how many became customers.", "start": 50,
+    "items": [{ "label": "Replied the next day", "minus": 15, "icon": "chat" }, { "label": "Asked price, got no answer", "minus": 10, "icon": "card" }, { "label": "Nobody followed up", "minus": 8, "icon": "bell" }],
+    "fix": "Reply in seconds. **Every single DM.**" } },
+  { "id": "s-check", "kind": "reel", "template": "checklist", "data": {
+    "hook": "Building **NeurileAI** in public: week 2", "title": "neuri@neurileai · this week",
+    "items": [{ "label": "Website leads go to the dashboard", "done": true }, { "label": "Neuri says hello on WhatsApp", "done": true }, { "label": "Instagram DMs", "done": false }],
+    "moodLine": "One more Meta review to go 😤", "end": "Follow for **week 3.**" } },
+  { "id": "s-tips", "kind": "reel", "template": "tips", "data": {
+    "hook": "3 things customers expect **before they buy**", "tips": [{ "title": "A reply in minutes", "text": "Not tomorrow morning.", "icon": "bolt" }, { "title": "A clear next step", "text": "A call, a visit, a booking.", "icon": "calendar" }, { "title": "A reminder", "text": "People forget. Nicely remind them.", "icon": "bell" }],
+    "end": "Neuri does **all three.** Automatically." } },
+  { "id": "s-meme", "kind": "reel", "template": "meme", "data": { "top": "Me: I'll reply to that lead **after lunch**", "bottom": "The lead, 10 minutes later: bought from someone else", "mood": "wow" } },
+  { "id": "s-car", "kind": "carousel", "slides": [
+    { "kind": "cover", "text": "Why your leads go **quiet** after the first message", "sub": "And the 3 messages that bring them back.", "mood": "focus" },
+    { "kind": "point", "icon": "chat", "tone": "bad", "text": "They asked a question. You replied **hours later.**" },
+    { "kind": "step", "n": "MESSAGE 1", "icon": "bolt", "text": "Answer the **exact question** they asked." },
+    { "kind": "end", "text": "Want Neuri to send these **for you?**", "sub": "Message us.", "mood": "wink" }
+  ] }
+]

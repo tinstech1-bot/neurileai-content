@@ -1,0 +1,23 @@
+{
+  "name": "neurileai-film",
+  "private": true,
+  "description": "NeurileAI marketing film, built with Remotion.",
+  "scripts": {
+    "voice": "node voice.js",
+    "sound": "node sound.js",
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts NeurileFilm out/NeurileAI-Film.mp4",
+    "stills": "node stills.js"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.539",
+    "@remotion/google-fonts": "4.0.539",
+    "remotion": "4.0.539",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.6.3"
+  }
+}

@@ -1,0 +1,235 @@
+{
+  "product": "NeurileAI",
+  "voices": {
+    "narrator": {
+      "voice": "cedar",
+      "instructions": "Warm, confident narrator for a premium brand film aimed at business owners. Clear, neutral international English. Calm and intimate in the night scenes, a little lift and energy once NeurileAI appears. Natural pace, small pauses between ideas. Never shouty or salesy. Pronounce NeurileAI as 'Neurile A-I'."
+    },
+    "customer": {
+      "voice": "ash",
+      "instructions": "A man in his thirties on a phone call, casual and relaxed, natural everyday English."
+    },
+    "agent": {
+      "voice": "marin",
+      "instructions": "A friendly young woman from the business on a phone call. Warm, polite, natural English, conversational pace."
+    }
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "beats": [
+        {
+          "id": "h1",
+          "text": "It's eleven forty-seven at night.",
+          "pauseAfter": 1.3
+        },
+        {
+          "id": "h2",
+          "text": "Somewhere, a customer is ready to buy from you. Right now.",
+          "pauseAfter": 1
+        }
+      ]
+    },
+    {
+      "id": "pain",
+      "beats": [
+        {
+          "id": "p1",
+          "text": "But your team is asleep. The message waits.",
+          "pauseAfter": 0.9
+        },
+        {
+          "id": "p2",
+          "text": "By the time you reply in the morning, they've already booked with someone who answered first.",
+          "pauseAfter": 1.8
+        },
+        {
+          "id": "p3",
+          "text": "Then there's the Instagram message nobody saw. The form nobody called. And thousands of old enquiries, sitting in an Excel sheet."
+        },
+        {
+          "id": "p4",
+          "text": "You paid for every one of those leads. Someone else is getting the sales.",
+          "pauseAfter": 1.4
+        }
+      ]
+    },
+    {
+      "id": "turn",
+      "beats": [
+        {
+          "id": "t1",
+          "text": "Now imagine the same night, with Neurile A-I.",
+          "pauseAfter": 0.6
+        },
+        {
+          "id": "t2",
+          "text": "It's your AI sales team. It answers every enquiry, calls your old leads, books appointments, and tells your team who is ready to buy. Day and night."
+        }
+      ]
+    },
+    {
+      "id": "industries",
+      "beats": [
+        {
+          "id": "n1",
+          "text": "It works for any business where customers enquire before they buy. Dealers, real estate, clinics, coaching, insurance, travel, interiors, gyms and salons."
+        },
+        {
+          "id": "n2",
+          "text": "Set up with your own products, prices and offers."
+        }
+      ]
+    },
+    {
+      "id": "whatsapp",
+      "beats": [
+        {
+          "id": "w1",
+          "text": "On WhatsApp, every message gets a correct reply in seconds. Even at night, on Sundays and holidays."
+        },
+        {
+          "id": "w2",
+          "text": "It talks the way your customers talk, and it understands voice notes."
+        },
+        {
+          "id": "w3",
+          "text": "It answers only from your real information. It sends brochures, price lists and photos, and works out monthly payments."
+        },
+        {
+          "id": "w4",
+          "text": "If it doesn't know an answer, it never guesses. It asks your team once, and remembers it forever."
+        }
+      ]
+    },
+    {
+      "id": "booking",
+      "beats": [
+        {
+          "id": "k1",
+          "text": "When a customer is ready, it books the appointment itself, only in your open slots, with a reminder before every visit."
+        },
+        {
+          "id": "k2",
+          "text": "It remembers each customer's budget and plans, follows up when they go quiet, and scores every lead, so you know who is hot today."
+        }
+      ]
+    },
+    {
+      "id": "calling",
+      "beats": [
+        {
+          "id": "c1",
+          "text": "Your old leads? Upload them from Excel, and the AI caller phones every one, with a natural voice. And it always says it's an AI."
+        },
+        {
+          "id": "c2",
+          "voice": "agent",
+          "text": "Hi Ryan, this is Priya, the AI assistant at Skyline Residences. You asked about our apartments a little while ago. Are you still looking?"
+        },
+        {
+          "id": "c3",
+          "voice": "customer",
+          "text": "Yes, I just put it on hold because of the budget."
+        },
+        {
+          "id": "c4",
+          "voice": "agent",
+          "text": "No problem at all. We have a two-bedroom that fits a smaller budget. Shall I book you a visit on Saturday?",
+          "pauseAfter": 0.4
+        },
+        {
+          "id": "c5",
+          "text": "It finds out who still wants to buy, books the visit, or calls back when they ask. Not interested? They're never called again."
+        }
+      ]
+    },
+    {
+      "id": "alerts",
+      "beats": [
+        {
+          "id": "a1",
+          "text": "When a customer is serious, the right salesperson gets them on WhatsApp, with a short summary. And leads are shared fairly, in turn."
+        },
+        {
+          "id": "a2",
+          "text": "If a customer asks for a person, you're alerted instantly, and your team can step in anytime."
+        }
+      ]
+    },
+    {
+      "id": "dashboard",
+      "beats": [
+        {
+          "id": "d1",
+          "text": "Everything comes together in one simple dashboard, on your laptop or your phone."
+        },
+        {
+          "id": "d2",
+          "text": "See today's enquiries, hot leads and appointments at a glance, and every chat and call in one timeline."
+        },
+        {
+          "id": "d3",
+          "text": "Move customers through your pipeline, and give each salesperson their own login."
+        },
+        {
+          "id": "d4",
+          "text": "Send offers in one click, get weekly reports, and teach the AI new answers whenever you like."
+        }
+      ]
+    },
+    {
+      "id": "marketing",
+      "beats": [
+        {
+          "id": "m1",
+          "text": "Connect your Instagram and Facebook ads, and see what each campaign really earns. Cost per appointment, and cost per sale."
+        },
+        {
+          "id": "m2",
+          "text": "Lead-form leads get a WhatsApp message instantly. And an AI advisor tells you every week what to scale, and what to stop."
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "beats": [
+        {
+          "id": "r1",
+          "text": "You stay in control. Pause the AI anytime. It's honest that it's an AI, it respects every opt-out, and your data stays yours."
+        }
+      ]
+    },
+    {
+      "id": "setup",
+      "beats": [
+        {
+          "id": "s1",
+          "text": "Getting started is simple. We connect your WhatsApp, teach the AI your business, and test it with you. You're live within a few days. No code. No new staff."
+        },
+        {
+          "id": "s2",
+          "text": "And we keep building: Instagram replies, an AI receptionist, review requests, payment reminders, and more."
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "beats": [
+        {
+          "id": "e1",
+          "text": "Already running inside a premium motorcycle dealership, and ready for yours."
+        },
+        {
+          "id": "e2",
+          "text": "Every enquiry answered. Every lead followed up. Even at eleven forty-seven.",
+          "pauseAfter": 0.9
+        },
+        {
+          "id": "e3",
+          "text": "Neurile A-I. Book your demo at neurile A-I dot com."
+        }
+      ]
+    }
+  ]
+}
