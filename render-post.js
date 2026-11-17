@@ -24,7 +24,7 @@ const PREVIEW_AT = { chatStory: [2.6, 8, 14], versus: [1.2, 7.5, 12], leak: [2.6
     const composition = await selectComposition({ ...opts, id: "IgAuto" });
     if (props.kind === "carousel") {
       for (let f = 0; f < composition.durationInFrames; f++) {
-        await renderStill({ ...opts, composition, frame: f, output: path.join(outDir, `${id}-${f + 1}.png`), scale: preview ? 0.5 : 1 });
+        await renderStill({ ...opts, composition, frame: f, output: path.join(outDir, `${id}-${f + 1}.jpg`), imageFormat: "jpeg", jpegQuality: 93, scale: preview ? 0.5 : 1 });
       }
       console.log("✓", id, `${composition.durationInFrames} slides`);
       continue;

@@ -34,7 +34,7 @@ jobs:
             const need = [];
             (async () => {
               for (const p of q) {
-                const file = p.kind === "carousel" ? `${p.id}-1.png` : `${p.id}.mp4`;
+                const file = p.kind === "carousel" ? `${p.id}-1.jpg` : `${p.id}.mp4`;
                 const r = await fetch(`${process.env.PAGES_URL}/${file}`, { method: "HEAD" }).catch(() => null);
                 if (!r || !r.ok) need.push(p);
               }
@@ -74,7 +74,7 @@ jobs:
             const fs = require("fs"), M = "pub/manifest.json";
             const man = fs.existsSync(M) ? JSON.parse(fs.readFileSync(M, "utf8")) : {};
             const keep = new Set((require("./queue.json").posts || []).map((p) => p.id));
-            const idOf = (f) => f.replace(/(-cover)?\.(mp4|jpg)$/, "").replace(/-\d+\.png$/, "");
+            const idOf = (f) => f.replace(/-cover\.jpg$|\.mp4$/, "").replace(/-\d+\.jpg$/, "");
             for (const f of fs.readdirSync("dist")) man[idOf(f)] = man[idOf(f)] || Date.now();
             for (const f of fs.readdirSync("pub")) {
               if (f === ".nojekyll" || f === "manifest.json") continue;
