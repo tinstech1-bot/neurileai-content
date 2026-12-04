@@ -8,7 +8,7 @@ import { Neuri, Mood } from "./neuri";
 
 export type Slide =
   | { kind: "cover"; text: React.ReactNode; sub?: string; mood?: Mood; dark?: boolean }
-  | { kind: "quote"; label: string; text: string }
+  | { kind: "quote"; label: string; text: string; from?: string } // from = who said it; shown only when set
   | { kind: "step"; n: string; text: React.ReactNode; sub?: string; icon?: string }
   | { kind: "point"; text: React.ReactNode; icon?: string; tone?: "bad" | "good" | "plain" }
   | { kind: "end"; text: React.ReactNode; sub?: string; mood?: Mood };
@@ -55,10 +55,12 @@ export const SlideView: React.FC<{ s: Slide; i: number; n: number }> = ({ s, i, 
       <div style={{ position: "absolute", left: 72, right: 72, top: 150, bottom: 140, display: "flex", flexDirection: "column", justifyContent: "center" }}>
         <div style={{ fontFamily: F.mono, fontSize: 26, letterSpacing: "0.12em", textTransform: "uppercase", color: C.red, marginBottom: 26 }}>{s.label}</div>
         <div style={{ background: "#fff", borderRadius: 32, padding: "54px 56px", boxShadow: "0 2px 6px rgba(21,19,31,.05), 0 40px 90px -40px rgba(40,30,110,.35)", borderLeft: `10px solid ${C.red}` }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 18, marginBottom: 26 }}>
-            <div style={{ width: 54, height: 54, borderRadius: 14, background: "#1877f2", display: "grid", placeItems: "center", color: "#fff", fontFamily: F.display, fontWeight: 800, fontSize: 32 }}>M</div>
-            <div style={{ fontWeight: 700, fontSize: 30, color: C.ink }}>Meta · WhatsApp Manager</div>
-          </div>
+          {s.from ? (
+            <div style={{ display: "flex", alignItems: "center", gap: 18, marginBottom: 26 }}>
+              <div style={{ width: 54, height: 54, borderRadius: 14, background: "#1877f2", display: "grid", placeItems: "center", color: "#fff", fontFamily: F.display, fontWeight: 800, fontSize: 32 }}>{s.from.slice(0, 1)}</div>
+              <div style={{ fontWeight: 700, fontSize: 30, color: C.ink }}>{s.from}</div>
+            </div>
+          ) : null}
           <div style={{ fontFamily: F.display, fontWeight: 600, fontSize: 56, lineHeight: 1.15, color: C.ink, letterSpacing: "-0.02em" }}>{s.text}</div>
         </div>
         <div style={{ marginTop: 40, display: "flex", alignItems: "center", gap: 18 }}>
@@ -109,7 +111,7 @@ const Deck: React.FC<{ slides: Slide[] }> = ({ slides }) => {
 // ---------------- Post 2: "Meta said no" ----------------
 export const META_NO: Slide[] = [
   { kind: "cover", text: <>We tried to give Neuri our business WhatsApp. <G>Meta said no.</G> 🙃</>, sub: "Building NeurileAI in public · week 1", mood: "wait" },
-  { kind: "quote", label: "The rejection", text: "“Your business doesn't meet our policy requirements.”" },
+  { kind: "quote", label: "The rejection", from: "Meta · WhatsApp Manager", text: "“Your business doesn't meet our policy requirements.”" },
   { kind: "point", icon: "shield", tone: "bad", text: <>The reason: our business was <span style={{ color: C.red }}>too new.</span> No registration, no proof.</> },
   { kind: "step", n: "FIX #1", icon: "form", text: <>Registered as a small business <G>(Udyam).</G></>, sub: "Took one evening." },
   { kind: "step", n: "FIX #2", icon: "check", text: <>Meta business verification.</>, sub: "Approved the same day." },

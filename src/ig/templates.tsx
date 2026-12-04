@@ -238,11 +238,12 @@ const Meme: React.FC<{ d: MemeData }> = ({ d }) => {
 // ================================================================= carousel from JSON
 export type SlideJSON =
   | { kind: "cover"; text: string; sub?: string; mood?: Mood; dark?: boolean }
-  | { kind: "quote"; label: string; text: string }
+  | { kind: "quote"; label: string; text: string } // never "from": autopilot quotes must not name a source
   | { kind: "step"; n: string; text: string; sub?: string; icon?: string }
   | { kind: "point"; text: string; icon?: string; tone?: "bad" | "good" | "plain" }
   | { kind: "end"; text: string; sub?: string; mood?: Mood };
-const toSlide = (s: SlideJSON): Slide => ("text" in s && s.kind !== "quote" ? { ...s, text: rt(s.text) } as Slide : (s as Slide));
+const toSlide = (s: SlideJSON): Slide =>
+  s.kind === "quote" ? { kind: "quote", label: s.label, text: s.text } : "text" in s ? ({ ...s, text: rt(s.text) } as Slide) : (s as Slide);
 
 const AutoCarousel: React.FC<{ slides: SlideJSON[]; frame: number }> = ({ slides, frame }) => {
   const i = Math.min(frame, slides.length - 1);
