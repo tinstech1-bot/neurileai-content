@@ -26,8 +26,9 @@ type ChatLine = { from: "c" | "a"; text: string } | { booked: string; when: stri
 const timeChat = (lines: ChatLine[], start: number, gap = 1.05, human = false): { msgs: Msg[]; end: number } => {
   const msgs: Msg[] = [];
   let t = start;
-  for (const l of lines.slice(0, 7)) {
-    if ("booked" in l) { msgs.push({ at: t, from: "a", booked: l.booked, when: l.when }); t += gap; continue; }
+  for (const l of (Array.isArray(lines) ? lines : []).slice(0, 7)) {
+    if (!l || typeof l !== "object") continue; // a line in the wrong shape: skip it instead of crashing (render-post.js refuses such posts first)
+    if ("booked" in l) { if (typeof l.booked === "string") msgs.push({ at: t, from: "a", booked: l.booked, when: l.when || "" }); t += gap; continue; }
     if (l.from === "a" && human) msgs.push({ at: t, from: "a", text: l.text, human: true });
     else if (l.from === "a") { msgs.push({ at: t, typing: t + 0.5 }); t += 0.5; msgs.push({ at: t, from: "a", text: l.text }); }
     else msgs.push({ at: t, from: "c", text: l.text, human: true });

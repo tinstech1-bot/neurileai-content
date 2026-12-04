@@ -144,9 +144,9 @@ export const Bubble: React.FC<{ m: Msg; s: number; t: number }> = ({ m, s, t }) 
     </div>
   );
   if ("booked" in m) return (
-    <div style={{ ...st, ...side, width: "82%", borderRadius: 20 * s, overflow: "hidden", background: "#fff", boxShadow: "0 1px 1px rgba(0,0,0,.06)" }}>
+    <div style={{ ...st, ...side, width: "82%", flexShrink: 0, borderRadius: 20 * s, overflow: "hidden", background: "#fff", boxShadow: "0 1px 1px rgba(0,0,0,.06)" }}>
       <div style={{ background: C.grad, color: "#fff", padding: `${10 * s}px ${16 * s}px`, fontFamily: F.mono, fontSize: 14 * s, fontWeight: 600, letterSpacing: "0.05em" }}>✓ {m.booked.toUpperCase()}</div>
-      <div style={{ padding: `${12 * s}px ${16 * s}px ${14 * s}px` }}><div style={{ fontWeight: 700, fontSize: 20 * s, color: C.ink }}>{m.when}</div></div>
+      {m.when ? <div style={{ padding: `${12 * s}px ${16 * s}px ${14 * s}px` }}><div style={{ fontWeight: 700, fontSize: 20 * s, color: C.ink }}>{m.when}</div></div> : null}
     </div>
   );
   return <div style={{ ...st, ...base, ...side, opacity: (st.opacity as number) * (m.dim ? 0.55 : 1) }}>{m.human ? null : tag}{m.text}{m.time ? <span style={{ display: "block", textAlign: "right", fontSize: 12 * s, color: C.ink3, marginTop: 3 * s }}>{m.time}</span> : null}</div>;
