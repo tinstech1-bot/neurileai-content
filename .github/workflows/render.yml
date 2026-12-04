@@ -62,8 +62,9 @@ jobs:
       - name: Publish to the media branch (GitHub Pages)
         if: steps.todo.outputs.count != '0'
         run: |
-          git config user.name "neurileai-autopilot"
-          git config user.email "autopilot@users.noreply.github.com"
+          # --global: the files are committed from a new repository in pub/, which doesn't see this repository's settings.
+          git config --global user.name "neurileai-autopilot"
+          git config --global user.email "autopilot@users.noreply.github.com"
           git fetch origin media --depth=1 || true
           mkdir pub
           if git rev-parse --verify origin/media >/dev/null 2>&1; then git --work-tree=pub checkout origin/media -- . ; fi
