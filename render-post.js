@@ -10,7 +10,7 @@ const { bundle } = require("@remotion/bundler");
 const { renderStill, renderMedia, selectComposition } = require("@remotion/renderer");
 
 const CHROME = process.env.CHROME_PATH || ["C:/Program Files/Google/Chrome/Application/chrome.exe", "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"].find((p) => fs.existsSync(p));
-const COVER_AT = { chatStory: 2.6, versus: 1.2, leak: 2.6, checklist: 1.2, tips: 1.5, meme: 3.0 };
+const COVER_AT = { chatStory: 2.6, versus: 9.2, leak: 2.6, checklist: 1.2, tips: 9.2, meme: 3.0 }; // versus + tips: once everything is on screen (earlier = an almost empty cover)
 const PREVIEW_AT = { chatStory: [2.6, 8, 14], versus: [1.2, 7.5, 12], leak: [2.6, 8, 13.5], checklist: [6.5, 10.5], tips: [1.5, 8, 13.5], meme: [3.5] };
 
 // Chat lines must be {"from":"c"|"a","text":...} or a booking card {"booked":...,"when":...}. The planner sometimes
