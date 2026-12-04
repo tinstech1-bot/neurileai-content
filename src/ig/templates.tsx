@@ -36,6 +36,15 @@ const timeChat = (lines: ChatLine[], start: number, gap = 1.05, human = false): 
   }
   return { msgs, end: t };
 };
+// The gap between chat lines, made smaller for long chats so the last line (often the "Call booked" card) appears
+// by `lastBy` and stays on screen before the scene ends. Short chats keep the normal gap.
+const fitGap = (lines: ChatLine[], start: number, lastBy: number, gap: number, min: number): number => {
+  const ls = (Array.isArray(lines) ? lines : []).slice(0, 7).filter((l) => l && typeof l === "object");
+  if (ls.length < 2) return gap;
+  const typing = ls.filter((l) => !("booked" in l) && l.from === "a").length * 0.5; // the AI "types" for 0.5 s first
+  return Math.max(min, Math.min(gap, (lastBy - start - typing) / (ls.length - 1)));
+};
+const HOLD = 1.8; // seconds the last chat line stays on screen
 
 const SCENES: Record<string, { emoji: string; bg: string }> = {
   party: { emoji: "🎉", bg: "party" },
@@ -64,8 +73,9 @@ const SceneBg: React.FC<{ scene: string }> = ({ scene }) => {
 export type ChatStoryData = { scene: string; hook: string; sub?: string; replyLine: string; chat: ChatLine[]; end: string };
 const ChatStory: React.FC<{ d: ChatStoryData }> = ({ d }) => {
   const t = useSec();
-  const { msgs, end } = timeChat(d.chat, 4.4);
-  const out = Math.min(Math.max(end + 0.8, 10.5), 12.5);
+  const { msgs, end } = timeChat(d.chat, 4.4, fitGap(d.chat, 4.4, 12.5 - HOLD, 1.05, 0.75));
+  const lastAt = msgs.length ? msgs[msgs.length - 1].at : 4.4;
+  const out = Math.min(Math.max(end + 0.8, lastAt + HOLD, 10.5), 12.5);
   return (
     <Reel music={d.scene === "party" ? "ig-party.wav" : "ig-lunch.wav"} dur={16} sfx={[["ding", 3.6, 0.5], ["success", out - 1, 0.35], ["whoosh", out, 0.3]]}>
       <Show a={0} b={3.6}>
@@ -93,7 +103,7 @@ export type VersusData = { hook: string; aTitle?: string; aScene: string; aStick
 const Versus: React.FC<{ d: VersusData }> = ({ d }) => {
   const t = useSec();
   const a = timeChat(d.aChat, 2.4, 2.2, true).msgs;
-  const b = timeChat(d.bChat, 2.4, 0.9).msgs;
+  const b = timeChat(d.bChat, 2.4, fitGap(d.bChat, 2.4, 9.9 - HOLD, 0.9, 0.6)).msgs; // the lanes end at 9.9 s
   const scene = (
     <div style={{ textAlign: "center", width: 300 }}>
       <div style={{ fontSize: 110 }}>{(SCENES[d.aScene] || SCENES.lunch).emoji}</div>
